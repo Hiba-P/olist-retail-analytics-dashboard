@@ -3,7 +3,7 @@
 An end-to-end business analytics project built on real Brazilian e-commerce data from Olist, featuring a KPI dashboard and an AI-powered natural-language query assistant.
 
 ## Live Demo
-[Add your deployed link here once published]
+[Try it here](https://olist-retail-analytics-dashboard-jhuebpqr7mbymlqlzgsnvb.streamlit.app/)
 
 ## Key Findings
 
@@ -14,7 +14,7 @@ An end-to-end business analytics project built on real Brazilian e-commerce data
 
 ## Tech Stack
 
-- **Database:** MySQL — custom star schema (1 fact table, 4 dimension tables)
+- **Database:** MySQL — custom star schema (1 fact table, 4 dimension tables), hosted on Aiven for production
 - **Frontend:** Streamlit (multi-page app)
 - **Visualization:** Plotly
 - **AI:** Groq API (openai/gpt-oss-20b) for natural-language-to-SQL translation
@@ -47,4 +47,4 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-You'll need a MySQL instance with the schema loaded, and a `.env` file with `GROQ_API_KEY=your_key_here`.
+You'll need a cloud or local MySQL instance with the schema loaded, and a `.env` file with `GROQ_API_KEY=your_key_here` and `AIVEN_DB_PASSWORD=your_db_password_here`.
