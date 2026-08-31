@@ -2,15 +2,21 @@ import streamlit as st
 import mysql.connector
 import pandas as pd
 import plotly.express as px
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 st.set_page_config(page_title="Dashboard", layout="wide")
 st.markdown("# :blue[Revenue & Business Insights]")
 
 conn = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password="NewPassword@123",
-    database="gcc_retail_analytics"
+    host="mysql-21054b05-hiba34336-fddf.d.aivencloud.com",
+    port=18993,
+    user="avnadmin",
+    password=os.getenv("AIVEN_DB_PASSWORD"),
+    database="defaultdb",
+    ssl_disabled=False
 )
 
 # --- Chart 1: Top revenue categories ---
